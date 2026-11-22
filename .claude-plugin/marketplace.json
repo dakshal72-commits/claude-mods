@@ -15,6 +15,10 @@
     {
       "name": "effort-advisor",
       "source": "./effort-advisor"
+    },
+    {
+      "name": "read-only-mode",
+      "source": "./read-only-mode"
     }
   ]
 }

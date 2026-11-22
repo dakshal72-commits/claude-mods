@@ -33,6 +33,14 @@ Looks at each prompt you send and asks, when it would help, whether to change th
 - `/effort-advisor` shows what it does on its own; `/effort-advisor reset` makes it ask again.
 - The sorting is a simple word check, not a model call, so it costs nothing and will sometimes guess wrong.
 
+## read-only-mode
+
+Say "read only" (or "don't change anything") and Claude can look but not change anything until you say "go ahead", "you can change it" or "read only off".
+
+- While it is on, file edits, `git commit`/`push`/`merge`, `gh pr`/`gh issue` changes, and Jira or Confluence writes are blocked. Reading and searching still work.
+- A toast and the status line show when it turns on or off. It turns off when the chat ends or is cleared.
+- Only your own messages switch it, not messages from other sessions or tools.
+
 ## Install
 
 At the prompt of a Claude Code terminal session, one line per mod:
@@ -49,6 +57,10 @@ At the prompt of a Claude Code terminal session, one line per mod:
 /plugin install effort-advisor --marketplace dakshal72-commits/claude-mods
 ```
 
+```
+/plugin install read-only-mode --marketplace dakshal72-commits/claude-mods
+```
+
 Answer `y` to add the marketplace, then choose the user scope so the mod loads in every chat.
 
 From a shell instead:
@@ -57,4 +69,5 @@ From a shell instead:
 claude plugin install fresh-chat-nudge --marketplace dakshal72-commits/claude-mods
 claude plugin install subagent-router --marketplace dakshal72-commits/claude-mods
 claude plugin install effort-advisor --marketplace dakshal72-commits/claude-mods
+claude plugin install read-only-mode --marketplace dakshal72-commits/claude-mods
 ```

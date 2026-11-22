@@ -1,0 +1,1 @@
+{ "name": "read-only-mode", "version": "0.1.0", "description": "Say \"read only\" and Claude can't edit files, commit, push, merge or write to Jira/Confluence until you say \"go ahead\"." }
