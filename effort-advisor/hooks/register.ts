@@ -9,11 +9,32 @@ const RANK: Record<Level, number> = { low: 0, medium: 1, high: 2, xhigh: 3, max:
 // What a prompt of each kind is offered: quick ones go down, hard ones go up.
 const TARGET: Record<Kind, Level> = { simple: 'low', hard: 'high' }
 
+// Words that mark a prompt as hard. "why" is handled apart: only a longer "why" counts.
 const HARD =
-  /\b(why|root cause|investigat\w*|debug\w*|diagnos\w*|design\w*|architect\w*|refactor\w*|redesign\w*|plan|analy[sz]\w*|reconcil\w*|migrat\w*|compar\w*|trade-?offs?|review|audit\w*|figure out|work out|optimi[sz]\w*|rewrite|from scratch|end to end|strategy|think (hard|carefully|deeply))\b/i
+  /\b(root cause|investigat\w*|debug\w*|diagnos\w*|design\w*|architect\w*|refactor\w*|redesign\w*|analy(?:[sz]e[sd]?|[sz]ing|sis|ses)|reconcil\w*|migrat\w*|compar\w*|trade-?offs?|review|audit\w*|figure out|work out|optimi[sz]\w*|rewrite|from scratch|end to end|deep(er)? dive|strategy|think (hard|carefully|deeply))\b/i
+
+// "plan" only as work to do ("make a plan", "implement the plan"), not as a noun ("the staffing plan").
+const PLAN =
+  /\b((make|write|draft|implement|execute|carry out|follow|come up with)\s+(a|an|the|this|that|my|our)?\s*plan|plan\s+(out|for|how))\b/i
+
+const WHY = /\bwhy\b/i
 
 const EASY =
-  /\b(what is|what's|where is|where's|show|list|rename|typo|open|run|status|commit|push|merge|look ?up|pull|check|find|how many|which|yes|ok|okay|sure|thanks|go ahead|do it)\b/i
+  /\b(what is|what's|where is|where's|show|list|rename|typo|open|status|look ?up|check|find|how many|which|thanks)\b/i
+
+// Words that start real work: a short prompt with one of these is not a quick request.
+const WORK =
+  /\b(make|build|add|create|implement|install|fix|write|update|set ?up|connect|test|change|turn|convert|generate|deploy|publish|upload|download|move|delete|remove|commit|push|merge|run|pull|do it|do the|act on|for me)\w*\b/i
+
+// Something broke ("didn't work", "still crashes"): fixing it is real work, so it is never quick.
+const BROKEN = /\b((did|does|do)(n'?t| not)\s+work\w*|not working|crash\w*|errors?|broken|fail\w*)\b/i
+
+// A go-ahead ("yes", "sure", "do it"). It usually starts the work Claude just offered, so it is never quick.
+const GO_AHEAD =
+  /^\W*(yes|yep|yup|yeah|ok|okay|sure|go ahead|do it|let'?s do it|lets do it|please|cool|great|both|sounds good|go for it)\b/i
+
+// Pasted text is not the person's own words: it is left out of the counts and word checks.
+const PASTED = /<pasted_content\b[^>]*>[\s\S]*?<\/pasted_content[^>]*>/gi
 
 // After "Keep", the same kind of prompt is not asked about again for this long.
 const QUIET_MS = 10 * 60 * 1000
@@ -21,15 +42,20 @@ const QUIET_MS = 10 * 60 * 1000
 // Prompts the person sent themself: typed here, from the phone, or through the app.
 const USER_KINDS = new Set(['composer', 'bridge', 'sdk'])
 
-const classify = (text: string): Kind | null => {
+const classify = (raw: string): Kind | null => {
+  const text = raw.replace(PASTED, ' ')
   const words = text.trim().split(/\s+/).filter(Boolean).length
 
   if (words === 0) {
     return null
   }
 
-  if (HARD.test(text) || words > 150) {
+  if (HARD.test(text) || PLAN.test(text) || (WHY.test(text) && words > 8) || words > 150) {
     return 'hard'
+  }
+
+  if (GO_AHEAD.test(text) || WORK.test(text) || BROKEN.test(text) || WHY.test(text)) {
+    return null
   }
 
   return words <= 8 || (words <= 30 && EASY.test(text)) ? 'simple' : null

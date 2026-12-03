@@ -29,6 +29,8 @@ Looks at each prompt you send and asks, when it would help, whether to change th
 
 - A quick prompt while the chat is above low effort: asks to run it at low.
 - A hard prompt (why, investigate, design, plan, review and the like) while the chat is below high effort: asks to run it at high.
+- Not counted as quick: go-aheads ("yes", "sure", "do it"), which usually start the work Claude just offered; short requests to build, fix, add or change something; and reports that something broke ("didn't work", "still crashes").
+- Not counted as hard: a short "why" (8 words or fewer), "plan" as a noun ("the staffing plan"), "analyst". Pasted text is left out of the word checks.
 - The question has four answers: use it, keep the current level, always do this for prompts of that kind, or stop asking. "Keep" also stops the question for that kind for 10 minutes. "Always" and "stop asking" are remembered on that computer.
 - `/effort-advisor` shows what it does on its own; `/effort-advisor reset` makes it ask again.
 - The sorting is a simple word check, not a model call, so it costs nothing and will sometimes guess wrong.
