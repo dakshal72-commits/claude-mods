@@ -1,0 +1,6 @@
+{
+  "name": "token-lens",
+  "version": "0.1.0",
+  "description": "A side pane showing where this session's tokens go: by tool, subagent, largest results, cache read/write/fresh, per prompt, and growth over time.",
+  "types": "./types/index.d.ts"
+}

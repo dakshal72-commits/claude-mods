@@ -19,6 +19,10 @@
     {
       "name": "read-only-mode",
       "source": "./read-only-mode"
+    },
+    {
+      "name": "token-lens",
+      "source": "./token-lens"
     }
   ]
 }

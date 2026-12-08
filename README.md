@@ -1,6 +1,6 @@
 # claude-mods
 
-Three mods for Claude Code, aimed at using less of your plan.
+Mods for Claude Code, aimed at using less of your plan.
 
 ## fresh-chat-nudge
 
@@ -43,6 +43,17 @@ Say "read only" (or "don't change anything") and Claude can look but not change 
 - A toast and the status line show when it turns on or off. It turns off when the chat ends or is cleared.
 - Only your own messages switch it, not messages from other sessions or tools.
 
+## token-lens
+
+A pane beside the chat that shows, live, where the session's tokens go. In the desktop app it opens by itself in the side panel; `/tokens` opens it again.
+
+- **Overview**: the context now, and the whole session split into fresh input, cache write, cache read and output, for the main chat and for subagents. A chart of the context size of each request and the new tokens each request added. The heaviest tools and the largest results.
+- **Tools**: every tool with its calls and the estimated tokens of its results and inputs, and the 15 largest single results (each is re-read on every later request until a compact).
+- **Subagents**: each subagent with its model, requests, tokens and heaviest tool; totals by model.
+- **Prompts**: which of your prompts cost the most new tokens, and the recent ones.
+- **Window**: what fills the context window now, finer than /context: messages split into tool results, tool calls, replies and reminders; tool calls still in the window; MCP tools by server; built-in tool schemas; skills; system prompt sections; memory files.
+- Request totals are what the API reported, read from the session's transcript every few seconds. Tool result sizes are estimates (characters ÷ 4). The dollar figure is a list-price estimate, not your bill.
+
 ## Install
 
 At the prompt of a Claude Code terminal session, one line per mod:
@@ -63,6 +74,10 @@ At the prompt of a Claude Code terminal session, one line per mod:
 /plugin install read-only-mode --marketplace dakshal72-commits/claude-mods
 ```
 
+```
+/plugin install token-lens --marketplace dakshal72-commits/claude-mods
+```
+
 Answer `y` to add the marketplace, then choose the user scope so the mod loads in every chat.
 
 From a shell instead:
@@ -72,4 +87,5 @@ claude plugin install fresh-chat-nudge --marketplace dakshal72-commits/claude-mo
 claude plugin install subagent-router --marketplace dakshal72-commits/claude-mods
 claude plugin install effort-advisor --marketplace dakshal72-commits/claude-mods
 claude plugin install read-only-mode --marketplace dakshal72-commits/claude-mods
+claude plugin install token-lens --marketplace dakshal72-commits/claude-mods
 ```
